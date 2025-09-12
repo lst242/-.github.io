@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>校园微博小助手</title>
+    <!-- 替换成你的微博开放平台AppKey -->
+    <script src="http://tjs.sjs.sinajs.cn/open/api/js/wb.js?appkey=你的AppKey" charset="utf-8"></script>
+    <style>
+        body {
+            font-family: "Microsoft YaHei", sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f7fa;
+        }
+        .header {
+            text-align: center;
+            margin: 30px 0;
+        }
+        .header h1 {
+            color: #e6162d; /* 微博红 */
+            margin-bottom: 10px;
+        }
+        .intro {
+            text-align: center;
+            color: #333;
+            line-height: 1.6;
+        }
+        .login-area {
+            text-align: center;
+            margin: 40px 0;
+        }
+        .features {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-top: 30px;
+        }
+        .features h3 {
+            color: #e6162d;
+            border-left: 4px solid #e6162d;
+            padding-left: 10px;
+        }
+        .features ul {
+            list-style: none;
+            padding: 0;
+        }
+        .features li {
+            margin: 12px 0;
+            padding-left: 24px;
+            position: relative;
+        }
+        .features li:before {
+            content: "📌";
+            position: absolute;
+            left: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>校园微博小助手</h1>
+        <p>连接校园与微博，让信息传递更简单</p>
+    </div>
+
+    <div class="intro">
+        <p>用微博账号一键登录，轻松参与校园互动：</p>
+        <p>分享活动、关注社团、认识校友，全在这一个页面～</p>
+    </div>
+
+    <!-- 微博登录按钮容器 -->
+    <div class="login-area" id="weibo_login_btn"></div>
+
+    <div class="features">
+        <h3>校园专属功能</h3>
+        <ul>
+            <li>微博账号直接登录，不用注册新账号</li>
+            <li>发布校园动态同步到个人微博</li>
+            <li>查看本校同学的公开微博内容</li>
+            <li>社团活动一键转发到微博扩散</li>
+        </ul>
+    </div>
+
+    <script>
+        // 初始化微博登录组件
+        WB2.anyWhere(function(W) {
+            W.widget.loginButton({
+                id: "weibo_login_btn", // 对应容器ID
+                type: "3,2", // 按钮样式
+                callback: {
+                    login: function(userInfo) {
+                        alert(`登录成功！欢迎你，${userInfo.screen_name}同学～`);
+                    },
+                    logout: function() {
+                        alert("已退出登录");
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
