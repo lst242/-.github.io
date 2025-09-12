@@ -1,10 +1,29 @@
 <!DOCTYPE html>
-<html>
+<html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
-  <title>测试页面</title>
+  <title>微博测试应用</title>
+  <!-- 引入微博 JS SDK（1519643661） -->
+  <script src="http://tjs.sjs.sinajs.cn/open/api/js/wb.js?appkey=你的AppKey" charset="utf-8"></script>
 </head>
 <body>
   <h1>用于微博开放平台验证</h1>
+  <!-- 微博登录按钮容器 -->
+  <div id="weibo_login_btn"></div>
+
+  <script>
+    // 初始化微博 SDK 并渲染登录按钮
+    WB2.anyWhere(function(W) {
+      W.widget.loginButton({
+        id: "weibo_login_btn",
+        type: "3,2", // 按钮样式（可根据需求调整）
+        callback: {
+          login: function(userInfo) { // 登录成功回调
+            alert("微博登录成功～你的昵称：" + userInfo.screen_name);
+          }
+        }
+      });
+    });
+  </script>
 </body>
 </html>
